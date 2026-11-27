@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ocorrência do Bem | Excelsior Seguros</title>
+<meta name="theme-color" content="#2C2B7C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💙%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Paleta do Guia da Marca Excelsior 2026 */
+  --navy:#2C2B7C; --navy-900:#0B0B1F; --navy-800:#16163E; --navy-700:#21205D; --navy-500:#565596; --navy-300:#AAA9C3; --navy-100:#D5D5E5;
+  --green:#45B97C; --green-700:#348B5D; --green-800:#235D3E; --green-900:#112E1F; --green-200:#B0DDBF; --green-50:#E5F4EA;
+  --g-600:#666666; --g-300:#B3B3B3; --g-100:#D9D9D9;
+  --warn-bg:#FFF3DC; --warn-fg:#7A4300;
+  --radius:24px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  color:var(--navy-800); background:#fff; min-height:100vh; min-height:100dvh;
+  line-height:1.5; overflow-x:hidden;
+}
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#fff}
+.bg .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
+.bg .b1{width:60vmax;height:60vmax;right:-22vmax;top:-26vmax;background:linear-gradient(135deg,var(--navy),var(--green))}
+.bg .b2{width:45vmax;height:45vmax;left:-24vmax;bottom:-24vmax;background:linear-gradient(45deg,var(--green-200),#fff);opacity:.9}
+.bg svg{position:absolute;inset:0;width:100%;height:100%}
+.bg path{fill:none;stroke:var(--navy);stroke-opacity:.07;stroke-width:2}
+
+.app{max-width:1120px;margin:0 auto;padding:16px 20px 120px;min-height:100dvh;display:flex;flex-direction:column}
+header.top{display:flex;align-items:center;gap:16px;padding:6px 0 18px}
+.wordmark{display:inline-flex;flex-direction:column;line-height:1;color:var(--navy);font-weight:700;letter-spacing:-.04em;font-size:26px;text-decoration:none}
+.wordmark small{font-size:11px;letter-spacing:.14em;font-weight:600;color:var(--green-700);margin-top:3px;text-align:right;text-transform:lowercase}
+.wordmark .x{color:var(--green)}
+.progress{flex:1;min-width:0}
+.progress .label{font-size:12px;font-weight:600;color:var(--navy-700);display:flex;justify-content:space-between;margin-bottom:6px}
+.bar{height:10px;border-radius:99px;background:rgba(44,43,124,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--navy),var(--green));transition:width .6s var(--ease)}
+.mini-seal{flex:none;width:48px;height:48px}
+
+.layout{flex:1;display:grid;grid-template-columns:1fr;gap:32px;align-items:center}
+@media(min-width:960px){
+  .layout{grid-template-columns:minmax(0,1fr) 380px;gap:64px}
+  .layout.single{grid-template-columns:minmax(0,760px);justify-content:center}
+}
+.layout.single aside{display:none}
+aside.preview{display:none}
+@media(min-width:960px){aside.preview{display:block;position:sticky;top:32px}}
+aside.preview .cap{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--navy-500);margin-bottom:12px}
+
+/* Etapas */
+.stage{position:relative}
+.step{display:none}
+.step.active{display:block}
+.step.enter-fwd{animation:inFwd .5s var(--ease) both}
+.step.enter-back{animation:inBack .5s var(--ease) both}
+@keyframes inFwd{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes inBack{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--green-800);background:var(--green-50);padding:6px 12px;border-radius:99px;margin-bottom:16px}
+h1,h2{font-weight:700;letter-spacing:-.02em;color:var(--navy);line-height:1.15;outline:none}
+h2{font-size:clamp(26px,5.4vw,40px)}
+.hint{margin-top:10px;font-size:16px;color:var(--navy-700);max-width:34em}
+.field{margin-top:26px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+input[type=text],textarea{
+  width:100%;font:inherit;font-size:20px;font-weight:500;color:var(--navy-800);
+  background:#fff;border:2px solid var(--navy-300);border-radius:18px;padding:18px 20px;
+  transition:border-color .2s,box-shadow .2s;
+}
+textarea{min-height:160px;resize:vertical;line-height:1.5}
+input::placeholder,textarea::placeholder{color:#767676}
+input[type=text]:hover,textarea:hover{border-color:var(--navy-500)}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 4px rgba(69,185,124,.35)}
+.has-error input[type=text],.has-error textarea{border-color:#C77700}
+.counter{margin-top:8px;font-size:13px;font-weight:600;color:var(--navy-500);text-align:right}
+.counter.near{color:var(--warn-fg)}
+.msg{margin-top:12px;display:none;align-items:flex-start;gap:10px;background:var(--warn-bg);color:var(--warn-fg);border-radius:14px;padding:12px 14px;font-size:15px;font-weight:600}
+.msg.show{display:flex;animation:soft .35s var(--ease)}
+.msg svg{flex:none;margin-top:2px}
+@keyframes soft{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+/* Opções (radio em cartões) */
+fieldset{border:0;padding:0;min-width:0}
+.choices{display:grid;gap:12px;margin-top:26px}
+@media(min-width:560px){.choices.row{grid-template-columns:repeat(3,1fr)}.choices.two{grid-template-columns:repeat(2,1fr)}}
+.choice{position:relative;display:block}
+.choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.choice .box{display:flex;align-items:center;gap:14px;min-height:72px;padding:16px 18px;background:#fff;border:2px solid var(--navy-300);border-radius:18px;font-size:18px;font-weight:600;color:var(--navy-800);transition:all .2s var(--ease)}
+.choice .dot{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--navy-300);display:grid;place-items:center;transition:all .2s}
+.choice .dot svg{opacity:0;transform:scale(.4);transition:all .25s var(--ease)}
+.choice:hover .box{border-color:var(--navy-500);transform:translateY(-2px)}
+.choice input:checked + .box{border-color:var(--navy);background:var(--green-50);box-shadow:0 8px 20px rgba(44,43,124,.12)}
+.choice input:checked + .box .dot{background:var(--green);border-color:var(--green)}
+.choice input:checked + .box .dot svg{opacity:1;transform:none}
+.choice input:focus-visible + .box{outline:3px solid var(--green-700);outline-offset:3px}
+.choice small{display:block;font-weight:500;font-size:14px;color:var(--navy-700)}
+
+/* Botões */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to top,#fff 70%,rgba(255,255,255,0))}
+.nav .in{max-width:1120px;margin:0 auto;display:flex;gap:12px;align-items:center}
+@media(min-width:960px){.nav .in{padding-right:444px}.layout.single ~ .nav .in,.nav.wide .in{padding-right:0}}
+.btn{font:inherit;font-weight:700;font-size:18px;border:0;cursor:pointer;border-radius:99px;min-height:60px;padding:0 30px;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s var(--ease),box-shadow .2s,background .2s;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:3px solid var(--green-700);outline-offset:3px}
+.btn.primary{flex:1;background:var(--navy);color:#fff;box-shadow:0 10px 24px rgba(44,43,124,.3)}
+.btn.primary:hover{background:var(--navy-700);transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy-300)}
+.btn.ghost:hover{border-color:var(--navy)}
+.btn.green{background:var(--green);color:var(--green-900)}
+.btn.green:hover{background:#3aa66d}
+.btn[disabled]{opacity:.7;cursor:progress}
+@media(min-width:640px){.btn.primary{flex:none;min-width:240px}.nav .in{justify-content:flex-start}}
+.spinner{width:20px;height:20px;border-radius:50%;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.keyhint{display:none;font-size:13px;color:var(--navy-500);font-weight:500}
+@media(min-width:960px){.keyhint{display:block;margin-left:8px}}
+kbd{font:inherit;font-weight:700;background:var(--green-50);border-radius:6px;padding:1px 7px;color:var(--green-800)}
+
+/* Intro */
+.intro h1{font-size:clamp(34px,8vw,60px);letter-spacing:-.035em}
+.intro h1 em{font-style:normal;color:var(--green-700)}
+.intro p{margin-top:18px;font-size:18px;max-width:30em;color:var(--navy-700)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{display:inline-flex;gap:8px;align-items:center;background:var(--green-50);color:var(--green-800);font-weight:600;font-size:14px;padding:8px 14px;border-radius:99px}
+
+/* Cartão Apólice de Gratidão */
+.policy{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 24px 60px rgba(22,22,62,.22);border:1px solid var(--navy-100);position:relative;transform:rotate(-1.2deg);transition:transform .4s var(--ease)}
+.policy:hover{transform:rotate(0)}
+.policy .head{background:linear-gradient(135deg,var(--navy-800),var(--navy) 55%,var(--green-700));color:#fff;padding:20px 22px 18px;position:relative}
+.policy .head .brand{font-weight:700;letter-spacing:-.04em;font-size:18px}
+.policy .head .brand b{color:var(--green)}
+.policy .head h3{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-top:10px;line-height:1.15}
+.policy .head p{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--green-200);margin-top:4px}
+.policy .seal{position:absolute;right:16px;top:14px;width:64px;height:64px}
+.policy .body{padding:18px 22px;display:grid;gap:14px}
+.policy .row .k{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--navy-500)}
+.policy .row .v{font-size:16px;font-weight:700;color:var(--navy-800);overflow-wrap:anywhere}
+.policy .row .v.empty{color:var(--navy-300);font-weight:500;font-style:italic}
+.policy .quote{background:var(--green-50);border-radius:16px;padding:14px 16px;font-size:15px;font-weight:500;color:var(--navy-800);white-space:pre-wrap;overflow-wrap:anywhere;position:relative}
+.policy .quote.empty{color:var(--navy-500);font-style:italic}
+.policy .foot{border-top:2px dashed var(--navy-100);padding:12px 22px 16px;font-size:12px;font-weight:600;color:var(--green-800)}
+.policy .pop{animation:pop .45s var(--ease)}
+@keyframes pop{0%{transform:scale(.97);opacity:.5}100%{transform:none;opacity:1}}
+
+/* Revisão */
+.review-grid{display:grid;gap:28px;margin-top:22px}
+@media(min-width:760px){.review-grid{grid-template-columns:1fr 1fr;align-items:start}}
+.summary{background:#fff;border:2px solid var(--navy-100);border-radius:20px;padding:6px 18px}
+.summary .item{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--navy-100)}
+.summary .item:last-child{border:0}
+.summary .k{font-size:12px;font-weight:700;color:var(--navy-500);letter-spacing:.06em;text-transform:uppercase}
+.summary .v{font-weight:600;color:var(--navy-800);overflow-wrap:anywhere;white-space:pre-wrap}
+.edit{flex:none;font:inherit;font-size:13px;font-weight:700;color:var(--navy);background:var(--green-50);border:0;border-radius:99px;padding:8px 14px;cursor:pointer;min-height:36px}
+.edit:focus-visible{outline:3px solid var(--green-700);outline-offset:2px}
+.privacy-note{margin-top:14px;font-size:14px;color:var(--navy-700);display:flex;gap:8px;align-items:flex-start}
+
+/* Final */
+.final{text-align:center;max-width:640px;margin:0 auto;padding:12px 0}
+.final .panel{background:linear-gradient(135deg,var(--navy-800),var(--navy) 55%,var(--green-700));color:#fff;border-radius:32px;padding:40px 24px 34px;box-shadow:0 30px 70px rgba(22,22,62,.3);position:relative;overflow:hidden}
+.final h2{color:#fff;font-size:clamp(26px,6vw,38px)}
+.final p{margin-top:14px;font-size:18px;color:var(--navy-100);font-weight:500}
+.final .big-seal{width:120px;height:120px;margin:0 auto 18px;display:block}
+.proto{display:inline-block;margin-top:22px;background:rgba(255,255,255,.14);border:2px dashed rgba(255,255,255,.5);border-radius:16px;padding:12px 20px;font-weight:700;font-size:18px;color:#fff}
+.final .actions{margin-top:26px;display:flex;justify-content:center}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-12px;width:10px;height:14px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(520px) rotate(540deg);opacity:0}}
+.draw-check{stroke-dasharray:60;stroke-dashoffset:60;animation:draw .7s .3s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+.no-nav .nav{display:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+noscript{display:block;padding:20px;text-align:center}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><path d="M-50 620 C 200 520, 300 760, 560 640 S 980 420, 1260 540"/><path d="M-50 690 C 220 600, 330 820, 600 710 S 1000 500, 1260 620"/></svg>
+</div>
+
+<div class="app" id="app">
+  <header class="top">
+    <a class="wordmark" href="#" aria-label="Excelsior Seguros" onclick="return false">
+      <!-- TROCAR: substituir por o arquivo oficial do logotipo (SVG/PNG) do manual de marca -->
+      <span>e<span class="x">x</span>celsior</span><small>seguros</small>
+    </a>
+    <div class="progress" id="progressWrap" hidden>
+      <div class="label"><span id="progLabel">Pergunta 1 de 8</span><span id="progPct">0%</span></div>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progresso do formulário" id="bar"><i id="barFill"></i></div>
+    </div>
+    <svg class="mini-seal" id="miniSeal" viewBox="0 0 64 64" aria-hidden="true" hidden></svg>
+  </header>
+
+  <div class="sr" aria-live="polite" id="live"></div>
+
+  <div class="layout" id="layout">
+    <main class="stage" id="stage">
+      <noscript>Para preencher esta ocorrência, ative o JavaScript no seu navegador.</noscript>
+
+      <!-- INTRO -->
+      <section class="step intro" data-id="intro" aria-labelledby="t-intro">
+        <span class="eyebrow">💙 Dia do Securitário</span>
+        <h1 id="t-intro" tabindex="-1">Ocorrência <em>do Bem</em></h1>
+        <p>Aqui, “ocorrência” é coisa boa. Registre uma boa ação de um colega e ele recebe a <strong>Apólice de Gratidão</strong>, com cobertura total de reconhecimento.</p>
+        <div class="chips"><span class="chip">⏱ Leva cerca de 1 minuto</span><span class="chip">🔒 Pode ser anônima</span></div>
+      </section>
+
+      <!-- 1 -->
+      <section class="step" data-id="colega" aria-labelledby="t-colega">
+        <span class="eyebrow">Quem merece?</span>
+        <h2 id="t-colega" tabindex="-1">Qual o nome do colega que será reconhecido?</h2>
+        <div class="field">
+          <label class="sr" for="in-colega">Nome do colega que será reconhecido</label>
+          <input type="text" id="in-colega" autocomplete="off" maxlength="80" placeholder="Ex.: Maria Souza" aria-describedby="e-colega">
+          <div class="msg" id="e-colega" role="alert"></div>
+        </div>
+      </section>
+
+      <!-- 2 -->
+      <section class="step" data-id="area" aria-labelledby="t-area">
+        <span class="eyebrow">Onde fica essa pessoa?</span>
+        <h2 id="t-area" tabindex="-1">Qual a área ou setor dela?</h2>
+        <p class="hint">Se não tiver certeza, pode colocar o que você souber.</p>
+        <div class="field">
+          <label class="sr" for="in-area">Área ou setor do colega</label>
+          <input type="text" id="in-area" autocomplete="off" maxlength="60" placeholder="Ex.: Sinistros, TI, Comercial…" aria-describedby="e-area">
+          <div class="msg" id="e-area" role="alert"></div>
+        </div>
+      </section>
+
+      <!-- 3 -->
+      <section class="step" data-id="presencial" aria-labelledby="t-presencial">
+        <span class="eyebrow">Só um detalhe</span>
+        <h2 id="t-presencial" tabindex="-1">Essa pessoa trabalha presencialmente no escritório?</h2>
+        <p class="hint">Assim a gente sabe como entregar a apólice.</p>
+        <fieldset aria-describedby="e-presencial">
+          <legend class="sr">Trabalha presencialmente no escritório?</legend>
+          <div class="choices row" data-group="presencial"></div>
+          <div class="msg" id="e-presencial" role="alert"></div>
+        </fieldset>
+      </section>
+
+      <!-- 4 -->
+      <section class="step" data-id="feito" aria-labelledby="t-feito">
+        <span class="eyebrow">A boa ação</span>
+        <h2 id="t-feito" tabindex="-1">O que essa pessoa fez?</h2>
+        <p class="hint">Resuma em uma frase curta.</p>
+        <div class="field">
+          <label class="sr" for="in-feito">O que essa pessoa fez</label>
+          <input type="text" id="in-feito" autocomplete="off" maxlength="100" placeholder="Ex.: Me ajudou a fechar um relatório fora do horário" aria-describedby="e-feito c-feito">
+          <div class="counter" id="c-feito" aria-live="off">0/100</div>
+          <div class="msg" id="e-feito" role="alert"></div>
+        </div>
+      </section>
+
+      <!-- 5 -->
+      <section class="step" data-id="mensagem" aria-labelledby="t-mensagem">
+        <span class="eyebrow">O recado que vai no cartão</span>
+        <h2 id="t-mensagem" tabindex="-1">Deixe sua mensagem de agradecimento</h2>
+        <p class="hint">💡 Escreva como se estivesse falando com a pessoa.</p>
+        <div class="field">
+          <label class="sr" for="in-mensagem">Mensagem de agradecimento</label>
+          <textarea id="in-mensagem" maxlength="300" placeholder="Ex.: Obrigado por sempre ter tempo pra me ouvir. Seu apoio fez toda a diferença…" aria-describedby="e-mensagem c-mensagem"></textarea>
+          <div class="counter" id="c-mensagem">0/300</div>
+          <div class="msg" id="e-mensagem" role="alert"></div>
+        </div>
+      </section>
+
+      <!-- 6 -->
+      <section class="step" data-id="assinatura" aria-labelledby="t-assinatura">
+        <span class="eyebrow">Sua assinatura</span>
+        <h2 id="t-assinatura" tabindex="-1">Como você quer assinar?</h2>
+        <p class="hint">Você escolhe: o reconhecimento vale do mesmo jeito.</p>
+        <fieldset aria-describedby="e-assinatura">
+          <legend class="sr">Como você quer assinar?</legend>
+          <div class="choices two" data-group="assinatura"></div>
+          <div class="msg" id="e-assinatura" role="alert"></div>
+        </fieldset>
+      </section>
+
+      <!-- 7 (condicional) -->
+      <section class="step" data-id="remetente" aria-labelledby="t-remetente">
+        <span class="eyebrow">Quem manda o carinho?</span>
+        <h2 id="t-remetente" tabindex="-1">Qual é o seu nome?</h2>
+        <div class="field">
+          <label class="sr" for="in-remetente">Seu nome</label>
+          <input type="text" id="in-remetente" autocomplete="off" maxlength="80" placeholder="Seu nome" aria-describedby="e-remetente">
+          <div class="msg" id="e-remetente" role="alert"></div>
+        </div>
+      </section>
+
+      <!-- 8 -->
+      <section class="step" data-id="compartilhar" aria-labelledby="t-compartilhar">
+        <span class="eyebrow">Última pergunta</span>
+        <h2 id="t-compartilhar" tabindex="-1">Podemos compartilhar essa mensagem nos canais internos da empresa?</h2>
+        <fieldset aria-describedby="e-compartilhar">
+          <legend class="sr">Podemos compartilhar essa mensagem nos canais internos?</legend>
+          <div class="choices two" data-group="compartilhar"></div>
+          <div class="msg" id="e-compartilhar" role="alert"></div>
+        </fieldset>
+      </section>
+
+      <!-- REVISÃO -->
+      <section class="step" data-id="revisao" aria-labelledby="t-revisao">
+        <span class="eyebrow">Quase lá</span>
+        <h2 id="t-revisao" tabindex="-1">Confira sua Apólice de Gratidão</h2>
+        <p class="hint">Está tudo certo? Se quiser mudar algo, é só tocar em “Editar”.</p>
+        <div class="review-grid">
+          <div>
+            <div class="summary" id="summary"></div>
+            <p class="privacy-note"><span aria-hidden="true">🔒</span><span>Só enviamos o que você digitou aqui. Se escolher anonimato, seu nome não é enviado nem registrado.</span></p>
+          </div>
+          <div id="reviewCard"></div>
+        </div>
+        <div class="msg" id="e-envio" role="alert"></div>
+      </section>
+
+      <!-- FINAL -->
+      <section class="step" data-id="final" aria-labelledby="t-final">
+        <div class="final">
+          <div class="panel">
+            <div class="confetti" id="confetti" aria-hidden="true"></div>
+            <svg class="big-seal" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="56" fill="rgba(255,255,255,.12)"/>
+              <path d="M60 18 L94 31 V58 C94 80 79 95 60 103 C41 95 26 80 26 58 V31 Z" fill="#45B97C"/>
+              <path class="draw-check" d="M44 60 L56 72 L78 48" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h2 id="t-final" tabindex="-1">Obrigado por finalizar! 💙</h2>
+            <p>Sua Ocorrência do Bem foi registrada.<br>Obrigado por reconhecer quem faz a diferença.</p>
+            <div class="proto" id="protocolo">Ocorrência do Bem nº 0001</div>
+            <div class="actions"><button class="btn green" id="btnReiniciar" type="button">Registrar outra ocorrência</button></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="preview" id="previewAside" aria-label="Prévia do cartão">
+      <div class="cap">Sua apólice, em tempo real</div>
+      <div id="liveCard"></div>
+    </aside>
+  </div>
+
+  <div class="nav" id="nav">
+    <div class="in">
+      <button class="btn ghost" id="btnBack" type="button" hidden>← Voltar</button>
+      <button class="btn primary" id="btnNext" type="button">Começar</button>
+      <span class="keyhint" id="keyhint">ou pressione <kbd>Enter</kbd></span>
+    </div>
+  </div>
+</div>
+
+<template id="tplCard">
+  <article class="policy" aria-label="Prévia do cartão Apólice de Gratidão">
+    <div class="head">
+      <svg class="seal" viewBox="0 0 64 64" aria-hidden="true"></svg>
+      <div class="brand">e<b>x</b>celsior <span style="font-size:11px;letter-spacing:.14em;font-weight:600;color:#B0DDBF">seguros</span></div>
+      <h3>Apólice de Gratidão</h3>
+      <p>Cobertura total de reconhecimento</p>
+    </div>
+    <div class="body">
+      <div class="row"><div class="k">Para</div><div class="v" data-bind="nome">—</div><div class="v" style="font-size:13px;font-weight:600;color:var(--navy-500)" data-bind="area"></div></div>
+      <div class="row"><div class="k">Ocorrência do bem</div><div class="v" data-bind="feito">—</div></div>
+      <div class="row"><div class="k">Mensagem</div><div class="quote" data-bind="mensagem">—</div></div>
+      <div class="row"><div class="k">De</div><div class="v" data-bind="de">—</div></div>
+    </div>
+    <div class="foot">Toda boa ação tem cobertura total: ela nunca fica sem agradecimento.</div>
+  </article>
+</template>
+
+<script>
+(function(){
+'use strict';
+
+/* =====================================================================
+   ENVIO DAS RESPOSTAS  ←  ÚNICO PONTO A CONFIGURAR
+   ---------------------------------------------------------------------
+   Para ligar a uma planilha: publique um Google Apps Script como "App da
+   Web" (executar como: você / acesso: qualquer pessoa), cole a URL abaixo.
+   Enquanto ENDPOINT_URL estiver vazio, o envio é apenas SIMULADO.
+   Privacidade: `dados` contém SOMENTE o que a pessoa digitou. Nada de
+   e-mail, IP, user agent ou cookies é coletado aqui. Se a assinatura for
+   anônima, `remetente` vai como null.
+   ===================================================================== */
+const ENDPOINT_URL = '';
+
+async function enviarResposta(dados){
+  if (!ENDPOINT_URL){
+    // SIMULAÇÃO: espera ~1,2 s e finge que deu certo.
+    await new Promise(r => setTimeout(r, 1200));
+    console.log('Envio simulado (nenhum dado foi enviado a servidor):', dados);
+    return { ok: true };
+  }
+  // Envio real. "text/plain" evita pré-validação CORS no Apps Script.
+  await fetch(ENDPOINT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(dados)
+  });
+  return { ok: true };
+}
+
+/* ---------- Estado (apenas em memória) ---------- */
+const blank = () => ({colega:'',area:'',presencial:'',feito:'',mensagem:'',assinatura:'',remetente:'',compartilhar:''});
+let S = blank();
+let protocoloN = 0;          // contador fictício, só em memória
+let current = 'intro';
+let returnToReview = false;
+let sending = false;
+
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const OPTS = {
+  presencial: [['Sim','Sim'],['Não','Não'],['Não sei','Não sei']],
+  assinatura: [['nome','Com o meu nome'],['anonima','De forma anônima']],
+  compartilhar: [['Sim','Sim, podem compartilhar'],['Não','Não, prefiro que fique só entre nós']]
+};
+
+const CHECK = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const WARN = '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 5.5v5.5M10 14v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+
+/* ---------- Passos ---------- */
+const ORDER = ['colega','area','presencial','feito','mensagem','assinatura','remetente','compartilhar'];
+const visibleQ = () => ORDER.filter(id => id !== 'remetente' || S.assinatura === 'nome');
+
+const RULES = {
+  colega:{ ok:()=> S.colega.trim().length>=2, msg:'Conta pra gente o nome do colega que você quer reconhecer.' },
+  area:{ ok:()=> S.area.trim().length>=2, msg:'Qual é a área ou setor dessa pessoa? Pode ser uma ideia aproximada.' },
+  presencial:{ ok:()=> !!S.presencial, msg:'Escolha uma opção. Se não souber, tudo bem: tem a opção “Não sei”.' },
+  feito:{ ok:()=> S.feito.trim().length>=5, msg:'Conte em poucas palavras o que essa pessoa fez (mínimo de 5 letras).' },
+  mensagem:{ ok:()=> S.mensagem.trim().length>=10, msg:'Escreva um recadinho, mesmo curto. Ele vai direto no cartão.' },
+  assinatura:{ ok:()=> !!S.assinatura, msg:'Escolha como você quer assinar.' },
+  remetente:{ ok:()=> S.remetente.trim().length>=2, msg:'Digite seu nome para assinar. Ou volte e escolha o anonimato.' },
+  compartilhar:{ ok:()=> !!S.compartilhar, msg:'Escolha uma opção para continuarmos.' }
+};
+
+/* ---------- Construção de opções ---------- */
+$$('.choices').forEach(box=>{
+  const g = box.dataset.group;
+  OPTS[g].forEach(([val,label],i)=>{
+    const l = document.createElement('label'); l.className='choice';
+    const inp = document.createElement('input'); inp.type='radio'; inp.name=g; inp.value=val;
+    const b = document.createElement('span'); b.className='box';
+    b.innerHTML = '<span class="dot">'+CHECK+'</span>';
+    const t = document.createElement('span'); t.textContent = label; b.appendChild(t);
+    l.append(inp,b); box.appendChild(l);
+    inp.addEventListener('change',()=>{ S[g]=val; hideMsg(g); update(); });
+    inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); next(); }});
+  });
+});
+
+/* ---------- Campos de texto ---------- */
+const textFields = {colega:'in-colega',area:'in-area',feito:'in-feito',mensagem:'in-mensagem',remetente:'in-remetente'};
+Object.entries(textFields).forEach(([k,id])=>{
+  const el = document.getElementById(id);
+  el.addEventListener('input',()=>{
+    S[k]=el.value; hideMsg(k); update();
+    if(k==='feito'||k==='mensagem') counter(k);
+  });
+  el.addEventListener('keydown',e=>{
+    if(e.key!=='Enter') return;
+    if(k==='mensagem'){ if(e.ctrlKey||e.metaKey){ e.preventDefault(); next(); } return; } // Enter = nova linha
+    e.preventDefault(); next();
+  });
+});
+function counter(k){
+  const el = document.getElementById('in-'+k), c = document.getElementById('c-'+k), max = el.maxLength;
+  c.textContent = el.value.length+'/'+max;
+  c.classList.toggle('near', el.value.length > max*0.9);
+}
+
+/* ---------- Mensagens gentis ---------- */
+function showMsg(id, text){
+  const m = document.getElementById('e-'+id); if(!m) return;
+  m.innerHTML = WARN+'<span></span>'; m.lastChild.textContent = text; m.classList.add('show');
+  const f = m.closest('.field'); if(f) f.classList.add('has-error');
+  if(!reduceMotion){ const t = m.previousElementSibling; if(t){ t.classList.remove('shake'); void t.offsetWidth; t.classList.add('shake'); } }
+}
+function hideMsg(id){
+  const m = document.getElementById('e-'+id); if(!m) return;
+  m.classList.remove('show'); const f = m.closest('.field'); if(f) f.classList.remove('has-error');
+}
+
+/* ---------- Selo / cartão ---------- */
+function sealSVG(pct, size){
+  // anel que "preenche" + escudo com check
+  const r=28, c=2*Math.PI*r, off = c*(1-pct);
+  return '<circle cx="32" cy="32" r="'+r+'" fill="none" stroke="'+(size==='dark'?'rgba(255,255,255,.25)':'rgba(44,43,124,.15)')+'" stroke-width="5"/>'+
+    '<circle cx="32" cy="32" r="'+r+'" fill="none" stroke="#45B97C" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+off+'" transform="rotate(-90 32 32)" style="transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1)"/>'+
+    '<path d="M32 17 L46 22.5 V33 C46 42 40 48 32 51.5 C24 48 18 42 18 33 V22.5 Z" fill="'+(pct>=1?'#45B97C':(size==='dark'?'rgba(255,255,255,.18)':'#E5F4EA'))+'" style="transition:fill .4s"/>'+
+    '<path d="M25.5 33.5 L30 38 L38.5 28" fill="none" stroke="'+(pct>=1?'#fff':(size==='dark'?'rgba(255,255,255,.5)':'#AAA9C3'))+'" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>';
+}
+function mountCard(host){
+  host.innerHTML=''; host.appendChild(document.getElementById('tplCard').content.cloneNode(true));
+}
+mountCard($('#liveCard'));
+let reviewMounted=false;
+
+function remetenteTexto(){ return S.assinatura==='nome' ? (S.remetente.trim()||'') : (S.assinatura==='anonima' ? 'Um colega que reconhece o seu trabalho' : ''); }
+
+function fillCard(root){
+  const set=(k,val,ph)=>{ const el=$('[data-bind="'+k+'"]',root); const v=(val||'').trim();
+    const txt = v || ph; if(el.textContent!==txt){ el.textContent=txt; el.classList.remove('pop'); void el.offsetWidth; if(v) el.classList.add('pop'); }
+    el.classList.toggle('empty', !v); };
+  set('nome',S.colega,'Nome do colega');
+  set('area',S.area ? 'Área: '+S.area : '','');
+  set('feito',S.feito,'O que essa pessoa fez');
+  set('mensagem',S.mensagem,'Sua mensagem aparece aqui');
+  set('de',remetenteTexto(),'Sua assinatura');
+}
+
+function progressFraction(){
+  if(current==='intro') return 0;
+  if(current==='revisao'||current==='final') return 1;
+  const q = visibleQ(); const filled = q.filter(id=>RULES[id].ok()).length;
+  return filled/q.length;
+}
+
+function update(){
+  const f = progressFraction();
+  const seal = $('#liveCard .seal'); if(seal) seal.innerHTML = sealSVG(f,'dark');
+  $('#miniSeal').innerHTML = sealSVG(f,'light');
+  fillCard($('#liveCard'));
+  if(reviewMounted && current==='revisao') fillCard($('#reviewCard'));
+
+  const q = visibleQ(), idx = q.indexOf(current);
+  let pos = current==='revisao'||current==='final' ? q.length : (idx+1);
+  const pct = current==='intro' ? 0 : Math.round(((current==='revisao'||current==='final')?1:(idx)/q.length)*100);
+  $('#barFill').style.width = (current==='intro'?0:Math.max(pct, 4))+'%';
+  $('#bar').setAttribute('aria-valuenow',pct);
+  $('#progPct').textContent = pct+'%';
+  $('#progLabel').textContent = (current==='revisao') ? 'Revisão' : (current==='final'?'Concluído':'Pergunta '+pos+' de '+q.length);
+}
+
+/* ---------- Navegação ---------- */
+function show(id, dir){
+  const prev = current; current = id;
+  $$('.step').forEach(s=>{ s.classList.remove('active','enter-fwd','enter-back'); });
+  const sec = $('.step[data-id="'+id+'"]'); sec.classList.add('active'); sec.classList.add(dir==='back'?'enter-back':'enter-fwd');
+
+  const isIntro = id==='intro', isFinal = id==='final', isRev = id==='revisao';
+  $('#progressWrap').hidden = isIntro; $('#miniSeal').hidden = isIntro;
+  $('#layout').classList.toggle('single', isIntro || isRev || isFinal);
+  $('#nav').classList.toggle('wide', isIntro || isRev || isFinal);
+  document.body.classList.toggle('no-nav', isFinal);
+  $('#btnBack').hidden = isIntro;
+  const nb = $('#btnNext');
+  nb.textContent = isIntro ? 'Começar' : (isRev ? 'Enviar ocorrência 💙' : 'Continuar →');
+  $('#keyhint').hidden = isRev || isIntro && false;
+  if(isRev){ mountCard($('#reviewCard')); reviewMounted=true; fillCard($('#reviewCard')); buildSummary(); const rs=$('#reviewCard .seal'); if(rs) rs.innerHTML=sealSVG(1,'dark'); }
+  hideMsg('envio');
+  update();
+
+  const q = visibleQ();
+  $('#live').textContent = isRev ? 'Revisão final' : (isFinal ? 'Ocorrência registrada' : (isIntro ? '' : 'Pergunta '+(q.indexOf(id)+1)+' de '+q.length));
+  window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});
+  // foco: campo de texto abre direto; demais, o título
+  const input = sec.querySelector('input[type=text],textarea');
+  const target = input || sec.querySelector('h1,h2');
+  setTimeout(()=>{ try{ target.focus({preventScroll:true}); }catch(e){} }, 60);
+  if(isFinal) confetti();
+  return prev;
+}
+
+function stepList(){ return ['intro', ...visibleQ(), 'revisao']; }
+
+function next(){
+  if(sending) return;
+  if(current==='intro'){ show(visibleQ()[0],'fwd'); return; }
+  if(current==='revisao'){ submit(); return; }
+  const rule = RULES[current];
+  if(!rule.ok()){ showMsg(current, rule.msg); return; }
+  // Se veio da revisão, volta direto (a não ser que surja pergunta nova sem resposta)
+  if(returnToReview){
+    const pending = visibleQ().find(id=>!RULES[id].ok());
+    if(pending){ show(pending,'fwd'); return; }
+    returnToReview=false; show('revisao','fwd'); return;
+  }
+  const list = stepList(), i = list.indexOf(current);
+  show(list[i+1],'fwd');
+}
+function back(){
+  if(sending) return;
+  returnToReview = false;
+  const list = stepList(), i = list.indexOf(current);
+  if(i>0) show(list[i-1],'back');
+}
+$('#btnNext').addEventListener('click',next);
+$('#btnBack').addEventListener('click',back);
+
+/* ---------- Revisão ---------- */
+function buildSummary(){
+  const box = $('#summary'); box.innerHTML='';
+  const rows = [
+    ['colega','Para', S.colega.trim()],
+    ['area','Área', S.area.trim()],
+    ['presencial','Presencial', S.presencial],
+    ['feito','O que fez', S.feito.trim()],
+    ['mensagem','Mensagem', S.mensagem.trim()],
+    ['assinatura','De', S.assinatura==='nome' ? S.remetente.trim() : 'Um colega que reconhece o seu trabalho'],
+    ['compartilhar','Compartilhar', S.compartilhar]
+  ];
+  rows.forEach(([id,k,v])=>{
+    const d=document.createElement('div'); d.className='item';
+    const w=document.createElement('div'); const kk=document.createElement('div'); kk.className='k'; kk.textContent=k;
+    const vv=document.createElement('div'); vv.className='v'; vv.textContent=v; w.append(kk,vv);
+    const b=document.createElement('button'); b.type='button'; b.className='edit'; b.textContent='Editar';
+    b.setAttribute('aria-label','Editar: '+k);
+    b.addEventListener('click',()=>{ returnToReview=true; show(id,'back'); });
+    d.append(w,b); box.appendChild(d);
+  });
+  // "Para:" / "De:" explícitos conforme pedido
+  box.firstChild.querySelector('.k').textContent='Para';
+}
+
+async function submit(){
+  if(sending) return; sending=true;
+  const nb=$('#btnNext'), bb=$('#btnBack'); nb.disabled=bb.disabled=true;
+  nb.innerHTML='<span class="spinner"></span> Enviando…';
+  protocoloN += 1;
+  const protocolo = 'Ocorrência do Bem nº '+String(protocoloN).padStart(4,'0');
+  // Somente o que a pessoa digitou/escolheu. Anônimo => remetente null.
+  const dados = {
+    protocolo,
+    colega:S.colega.trim(), area:S.area.trim(), presencial:S.presencial,
+    oQueFez:S.feito.trim(), mensagem:S.mensagem.trim(),
+    assinatura:S.assinatura, remetente: S.assinatura==='nome' ? S.remetente.trim() : null,
+    compartilhar:S.compartilhar
+  };
+  try{
+    await enviarResposta(dados);
+    $('#protocolo').textContent = protocolo;
+    sending=false; nb.disabled=bb.disabled=false;
+    show('final','fwd');
+  }catch(err){
+    protocoloN -= 1; sending=false; nb.disabled=bb.disabled=false;
+    nb.textContent='Enviar ocorrência 💙';
+    showMsg('envio','Não conseguimos enviar agora. Confira sua conexão e tente de novo: suas respostas continuam aqui.');
+  }
+}
+
+/* ---------- Final ---------- */
+function confetti(){
+  const c=$('#confetti'); c.innerHTML=''; if(reduceMotion) return;
+  const cols=['#45B97C','#B0DDBF','#ffffff','#AAA9C3','#E5F4EA'];
+  for(let i=0;i<46;i++){
+    const p=document.createElement('i');
+    p.style.left=Math.random()*100+'%'; p.style.background=cols[i%cols.length];
+    p.style.animationDuration=(2.2+Math.random()*2.2)+'s'; p.style.animationDelay=(Math.random()*.8)+'s';
+    p.style.transform='rotate('+Math.random()*180+'deg)'; c.appendChild(p);
+  }
+}
+function reset(){
+  S=blank(); returnToReview=false; reviewMounted=false;
+  Object.values(textFields).forEach(id=>{ document.getElementById(id).value=''; });
+  $$('.choices input').forEach(i=>i.checked=false);
+  counter('feito'); counter('mensagem');
+  $$('.msg').forEach(m=>m.classList.remove('show')); $$('.has-error').forEach(f=>f.classList.remove('has-error'));
+  show('intro','back');
+}
+$('#btnReiniciar').addEventListener('click',reset);
+
+/* Início */
+show('intro','fwd');
+})();
+</script>
+</body>
+</html>
